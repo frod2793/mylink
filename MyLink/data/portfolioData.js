@@ -191,24 +191,6 @@ export const PROJECTS = [
         ]
     },
     {
-        id: "bepex-unity-client",
-        category: "arch",
-        categoryLabel: "아키텍처·툴",
-        icon: "arch",
-        tone: "cyan",
-        title: "BePex Unity Client",
-        thumb: "./assets/thumbs/bepex.jpg",
-        thumbAlt: "BePex Unity Client 이벤트 어드민 화면 미리보기",
-        period: "2026.06",
-        role: "1인 · Client Architecture & Admin Tool",
-        summary: "단방향 MVVM과 Pure DI(Composition Root) 기반 퀘스트·이벤트 센터. 어트리뷰트 리플렉션 OCP 팩토리, Addressables 런타임 핫패치 및 폴백, 어드민·디버그 시뮬레이터를 구현했습니다.",
-        tags: ["Unity 6.3", "MVVM", "Pure DI", "Addressables", "OCP"],
-        links: [
-            { label: "GitHub", url: "https://github.com/frod2793/BePex_Unity_Client" },
-            { label: "Notion 상세", url: "https://app.notion.com/p/BePex-Unity-Client-4432c23d9302813c8f71faa120514fde" }
-        ]
-    },
-    {
         id: "space-captain",
         category: "game",
         categoryLabel: "게임",
