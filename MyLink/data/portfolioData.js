@@ -10,9 +10,9 @@ export const PROFILE = {
     role: "Unity Client Programmer",
     level: "LV.04",
     classLabel: "UNITY CLIENT",
-    experience: "경력 3년 8개월 · Globepoint 병역특례 연구원",
+    experience: "총 경력 4년+ · BePex · Globepoint",
     headline: "유지보수 가능한 아키텍처와 수치로 증명하는 멀티플랫폼 최적화를 지향합니다.",
-    sub: "PC · Android · VR · WebGL 상용 프로젝트를 경험했으며, 최근에는 Unity 6 기반 Clean Code, 단방향 MVVM, Pure DI, Photon Fusion 2 멀티플레이어 설계에 집중하고 있습니다.",
+    sub: "Android 상용 출시작부터 PC·VR·WebGL 멀티플랫폼까지 경험했으며, Unity 6 기반 Layered/MVVM·VContainer DI 아키텍처, 실기기 계측 최적화, 자동 검증 하네스 설계에 집중합니다.",
     savePointTitle: "SAVE POINT · CONTACT",
     savePointDesc: "이메일, GitHub, Notion으로 편하게 연락 주세요. 이력서와 경력기술서 PDF는 Notion 페이지에 첨부되어 있습니다.",
     email: "tmdwhd0344@naver.com",
@@ -24,12 +24,12 @@ export const PROFILE = {
 
 export const STAT_BARS = [
     {
-        code: "FPS",
-        value: "+30%",
-        fill: 85,
+        code: "TICK",
+        value: "-65% ~ -76%",
+        fill: 88,
         tone: "green",
-        label: "평균 프레임 향상",
-        note: "VRWARE Edu School · Built-in → URP"
+        label: "전투 계산 1틱 단축",
+        note: "돌격! 토끼단 · 29.50→10.24ms (Galaxy A54)"
     },
     {
         code: "PIPE",
@@ -37,15 +37,15 @@ export const STAT_BARS = [
         fill: 90,
         tone: "gold",
         label: "아트·디자인 공수 절감",
-        note: "LOD 자동화 툴 · Figma-Unity 파이프라인"
+        note: "VRWARE LOD 툴 · 펭보드 Figma 파이프라인"
     },
     {
-        code: "MEM",
-        value: "-50% GC",
-        fill: 75,
+        code: "TEST",
+        value: "16,723건",
+        fill: 92,
         tone: "cyan",
-        label: "GC 빈도 / 초기 빌드 -40%",
-        note: "개건희의 모험 · ObjectPool · Addressables"
+        label: "EditMode 회귀 시험 (새 실패 0)",
+        note: "돌격! 토끼단 · 강제 종료 보상 유실 0건"
     }
 ];
 
@@ -55,21 +55,21 @@ export const TECH_STACK = [
         subtitle: "RENDER",
         icon: "work",
         tone: "gold",
-        items: ["Unity 6 / LTS", "URP", "SRP Batcher", "LOD / HLOD", "Spine-Unity"]
+        items: ["Unity 6 / LTS", "URP", "IL2CPP", "SRP Batcher", "LOD / HLOD", "Spine-Unity"]
     },
     {
         title: "Architecture & Async",
         subtitle: "ARCH",
         icon: "arch",
         tone: "cyan",
-        items: ["C#", "SOLID", "MVVM", "Pure DI / VContainer", "UniTask", "Addressables", "DOTween", "Object Pooling"]
+        items: ["C#", "SOLID", "Layered + MVP", "MVVM", "VContainer / Pure DI", "UniTask", "Addressables", "DOTween"]
     },
     {
         title: "Network & Multi-Platform",
         subtitle: "MULTI",
         icon: "game",
         tone: "crimson",
-        items: ["Photon Fusion 2.x", "WebGL", "Android", "PC", "VR", "New Input System"]
+        items: ["BACKND (뒤끝)", "Firebase", "Photon Fusion 2.x", "Android", "WebGL", "PC / VR", "New Input System"]
     },
     {
         title: "Productivity & Tools",
@@ -81,6 +81,16 @@ export const TECH_STACK = [
 ];
 
 export const CAREER = [
+    {
+        company: "BePex",
+        period: "2026.07 ~ 2026.12",
+        role: "Unity Client Programmer · Android 2026-12-02 출시",
+        highlights: [
+            "돌격! 토끼단 전투 최적화: 균일 격자 인덱스 도입으로 Galaxy A54 전투 1틱 계산 65~76% 단축(일반 29.50→10.24ms, 공성전 74.45→17.87ms), 체크섬 비트 동일성 확인.",
+            "데이터 안전성 & 백엔드 검증: 저장 순서 개선으로 강제 종료 보상 유실 차단(EditMode 16,723건 새 실패 0건), 외부 서버 없는 .NET 로컬 모의 백엔드 구축.",
+            "아키텍처 & 개발 하네스: Layered + MVP + VContainer 정적 검사기, 동점 처리 랭킹 보완, 역할 분리 멀티 AI 에이전트 검증·차단 훅 운영."
+        ]
+    },
     {
         company: "Globepoint",
         period: "2021.09 ~ 2025.05.31",
@@ -122,6 +132,26 @@ export const CATEGORIES = [
 ];
 
 export const PROJECTS = [
+    {
+        id: "rabbit-rush",
+        category: "work",
+        categoryLabel: "기업·상용",
+        icon: "work",
+        tone: "gold",
+        title: "돌격! 토끼단 (Rabbit Rush)",
+        thumb: "./assets/thumbs/rabbit-rush.jpg",
+        thumbAlt: "돌격! 토끼단 (Rabbit Rush) 키아트 및 인게임 미리보기",
+        period: "2026.07 ~ 2026.12 · 출시",
+        role: "BePex · Unity 클라이언트 (Android)",
+        summary: "균일 격자 인덱스로 Galaxy A54 전투 1틱 65~76% 단축(29.50→10.24ms), 저장 순서 개선으로 강제 종료 보상 유실 차단(EditMode 16,723건), .NET 로컬 모의 백엔드와 멀티 AI 에이전트 검증 하네스를 구축했습니다.",
+        tags: ["Unity 6", "URP", "VContainer", "UniTask", "BACKND", "EditMode 16,723"],
+        links: [
+            { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.bepex.rabbitrush" },
+            { label: "기술 PDF", url: "./assets/docs/RabbitRush_기술포트폴리오_윤승종.pdf" },
+            { label: "Notion 상세", url: "https://app.notion.com/p/Rabbit-Rush-4432c23d9302814585a6f5fef2e9d737" },
+            { label: "BePex", url: "https://www.bepex.xyz" }
+        ]
+    },
     {
         id: "vrware-edu-school",
         category: "work",
