@@ -5,12 +5,16 @@
 
 export const PROFILE = {
     name: "윤승종",
-    englishName: "Seungjoong Yoon",
+    englishName: "YOON SEUNGJOONG",
     handle: "@frod2793",
     role: "Unity Client Programmer",
+    level: "LV.04",
+    classLabel: "UNITY CLIENT",
     experience: "경력 3년 8개월 · Globepoint 병역특례 연구원",
     headline: "유지보수 가능한 아키텍처와 수치로 증명하는 멀티플랫폼 최적화를 지향합니다.",
     sub: "PC · Android · VR · WebGL 상용 프로젝트를 경험했으며, 최근에는 Unity 6 기반 Clean Code, 단방향 MVVM, Pure DI, Photon Fusion 2 멀티플레이어 설계에 집중하고 있습니다.",
+    savePointTitle: "SAVE POINT · CONTACT",
+    savePointDesc: "이메일, GitHub, Notion으로 편하게 연락 주세요. 이력서와 경력기술서 PDF는 Notion 페이지에 첨부되어 있습니다.",
     email: "tmdwhd0344@naver.com",
     links: {
         github: "https://github.com/frod2793",
@@ -18,20 +22,29 @@ export const PROFILE = {
     }
 };
 
-export const KPIS = [
+export const STAT_BARS = [
     {
+        code: "FPS",
         value: "+30%",
+        fill: 85,
+        tone: "green",
         label: "평균 프레임 향상",
-        note: "VRWARE Edu School · Built-in → URP 전환"
+        note: "VRWARE Edu School · Built-in → URP"
     },
     {
+        code: "PIPE",
         value: "-80%",
+        fill: 90,
+        tone: "gold",
         label: "아트·디자인 공수 절감",
         note: "LOD 자동화 툴 · Figma-Unity 파이프라인"
     },
     {
-        value: "-50% / -40%",
-        label: "GC 빈도 / 초기 빌드 크기",
+        code: "MEM",
+        value: "-50% GC",
+        fill: 75,
+        tone: "cyan",
+        label: "GC 빈도 / 초기 빌드 -40%",
         note: "개건희의 모험 · ObjectPool · Addressables"
     }
 ];
@@ -39,26 +52,30 @@ export const KPIS = [
 export const TECH_STACK = [
     {
         title: "Engine & Graphics",
-        subtitle: "Rendering",
-        highlight: true,
+        subtitle: "RENDER",
+        icon: "work",
+        tone: "gold",
         items: ["Unity 6 / LTS", "URP", "SRP Batcher", "LOD / HLOD", "Spine-Unity"]
     },
     {
         title: "Architecture & Async",
-        subtitle: "Clean Code",
-        highlight: true,
+        subtitle: "ARCH",
+        icon: "arch",
+        tone: "cyan",
         items: ["C#", "SOLID", "MVVM", "Pure DI / VContainer", "UniTask", "Addressables", "DOTween", "Object Pooling"]
     },
     {
         title: "Network & Multi-Platform",
-        subtitle: "Runtime",
-        highlight: false,
+        subtitle: "MULTI",
+        icon: "game",
+        tone: "crimson",
         items: ["Photon Fusion 2.x", "WebGL", "Android", "PC", "VR", "New Input System"]
     },
     {
         title: "Productivity & Tools",
-        subtitle: "Pipeline",
-        highlight: false,
+        subtitle: "TOOLS",
+        icon: "rnd",
+        tone: "green",
         items: ["Custom Editor", "PropertyDrawer", "UnityFigmaBridge", "Git"]
     }
 ];
@@ -98,10 +115,10 @@ export const CERTIFICATES = [
 ];
 
 export const CATEGORIES = [
-    { id: "all", label: "전체" },
-    { id: "work", label: "기업·상용" },
-    { id: "arch", label: "아키텍처·툴" },
-    { id: "game", label: "게임" }
+    { id: "all", label: "ALL", icon: null },
+    { id: "work", label: "기업·상용", icon: "work" },
+    { id: "arch", label: "아키텍처·툴", icon: "arch" },
+    { id: "game", label: "게임", icon: "game" }
 ];
 
 export const PROJECTS = [
@@ -109,6 +126,8 @@ export const PROJECTS = [
         id: "vrware-edu-school",
         category: "work",
         categoryLabel: "기업·상용",
+        icon: "work",
+        tone: "gold",
         title: "VRWARE Edu School",
         period: "2021.09 ~ 2025.05",
         role: "Unity Client · Rendering Optimization",
@@ -124,6 +143,8 @@ export const PROJECTS = [
         id: "pengboard-pengsoo",
         category: "work",
         categoryLabel: "기업·상용",
+        icon: "work",
+        tone: "gold",
         title: "날아라! 펭보드 & 구해줘 펭수",
         period: "Globepoint · WebGL",
         role: "Unity WebGL Client · Pipeline",
@@ -139,6 +160,8 @@ export const PROJECTS = [
         id: "bepex-unity-client",
         category: "arch",
         categoryLabel: "아키텍처·툴",
+        icon: "arch",
+        tone: "cyan",
         title: "BePex Unity Client",
         period: "2026.06",
         role: "1인 · Client Architecture & Admin Tool",
@@ -153,6 +176,8 @@ export const PROJECTS = [
         id: "space-captain",
         category: "game",
         categoryLabel: "게임",
+        icon: "game",
+        tone: "crimson",
         title: "우주함장 (Space Captain)",
         period: "2026.11",
         role: "1인 · Unity 6 Mobile Shooting",
@@ -167,6 +192,8 @@ export const PROJECTS = [
         id: "semari",
         category: "game",
         categoryLabel: "게임",
+        icon: "game",
+        tone: "crimson",
         title: "Semari (GW_Devpirot)",
         period: "2026.11",
         role: "Multiplayer Client · Architecture",
@@ -181,6 +208,8 @@ export const PROJECTS = [
         id: "lod-generator",
         category: "arch",
         categoryLabel: "아키텍처·툴",
+        icon: "arch",
+        tone: "cyan",
         title: "LOD_Generator",
         period: "2025",
         role: "Unity Editor Tooling",
@@ -196,6 +225,8 @@ export const PROJECTS = [
         id: "doggunhee-travel",
         category: "game",
         categoryLabel: "게임",
+        icon: "game",
+        tone: "crimson",
         title: "개건희의 모험",
         period: "2025",
         role: "로그라이크 · 핵앤슬래시",
@@ -211,6 +242,8 @@ export const PROJECTS = [
         id: "archer-of-god",
         category: "game",
         categoryLabel: "게임",
+        icon: "game",
+        tone: "crimson",
         title: "Archer of God (Mockup)",
         period: "2025",
         role: "1v1 PVE 아처리 액션 · WebGL",
@@ -226,6 +259,8 @@ export const PROJECTS = [
         id: "hexagon-match3",
         category: "game",
         categoryLabel: "게임",
+        icon: "game",
+        tone: "crimson",
         title: "Hexagon Match-3 Puzzle Game",
         period: "2025",
         role: "Hexagon 3매치 퍼즐 · WebGL",
@@ -241,6 +276,8 @@ export const PROJECTS = [
         id: "ascendungeon",
         category: "game",
         categoryLabel: "게임",
+        icon: "game",
+        tone: "crimson",
         title: "AscenDungeon",
         period: "2024",
         role: "로그라이크 · 데이터 & 인증",
@@ -257,6 +294,7 @@ export const PROJECTS = [
 export const EXPERIMENTS = [
     {
         title: "UnityFigmaBridge",
+        icon: "rnd",
         summary: "Figma 디자인 리소스를 원본 해상도 그대로 Unity에 직접 임포트하는 워크플로우 검증. EBS '날아라! 펭보드'에 실전 적용했습니다.",
         tags: ["Figma", "Pipeline"],
         links: [
@@ -266,6 +304,7 @@ export const EXPERIMENTS = [
     },
     {
         title: "Spine Animation Pipeline",
+        icon: "rnd",
         summary: "스프라이트 시트 대비 렌더링 부하를 줄이기 위해 Spine-Unity 런타임 직접 임포트 파이프라인을 구축하고 팀 Export 가이드를 문서화했습니다.",
         tags: ["Spine", "2D Optimization"],
         links: [
@@ -276,6 +315,7 @@ export const EXPERIMENTS = [
     },
     {
         title: "A* 알고리즘 비주얼라이저",
+        icon: "rnd",
         summary: "동적 그리드 생성, 우선순위 큐 기반 A* 탐색, 옥타일 거리 휴리스틱, 대각선 이동 토글을 지원하는 경로 탐색 시각화 도구입니다.",
         tags: ["A*", "Algorithm", "Pathfinding"],
         links: [

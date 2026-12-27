@@ -1,6 +1,6 @@
 import {
     PROFILE,
-    KPIS,
+    STAT_BARS,
     TECH_STACK,
     CAREER,
     EDUCATION,
@@ -9,9 +9,10 @@ import {
     PROJECTS,
     EXPERIMENTS
 } from "../data/portfolioData.js";
+import { PORTRAIT_SVG, ICONS } from "./pixelSprites.js";
 
 /**
- * HTML 요소를 생성하고 텍스트·클래스·속성을 안전하게 부여합니다. (XSS 방지)
+ * DOM 요소를 안전하게 생성합니다. 사용자/데이터 텍스트는 모두 textContent로만 삽입합니다.
  */
 function createElement(tag, className, textContent) {
     const el = document.createElement(tag);
@@ -24,7 +25,27 @@ function createElement(tag, className, textContent) {
     return el;
 }
 
-function createExternalLink(label, url, className = "mini-link") {
+/**
+ * 정적 내장 픽셀 SVG 문자열을 DOMParser로 파싱해 노드로 반환합니다.
+ */
+function createSvgNode(svgMarkup) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(svgMarkup, "image/svg+xml");
+    return document.importNode(doc.documentElement, true);
+}
+
+function createIconBox(iconKey, className = "icon-16") {
+    const markup = ICONS[iconKey];
+    if (!markup) {
+        return null;
+    }
+    const span = createElement("span", className);
+    span.setAttribute("aria-hidden", "true");
+    span.appendChild(createSvgNode(markup));
+    return span;
+}
+
+function createExternalLink(label, url, className = "pixel-link") {
     const anchor = createElement("a", className, `${label} ↗`);
     anchor.href = url;
     anchor.target = "_blank";
@@ -48,9 +69,10 @@ function showToast(message) {
 }
 
 async function copyEmail() {
+    const message = `★ 이메일을 복사했습니다: ${PROFILE.email}`;
     try {
         await navigator.clipboard.writeText(PROFILE.email);
-        showToast(`이메일이 복사되었습니다: ${PROFILE.email}`);
+        showToast(message);
     } catch {
         const helper = document.createElement("textarea");
         helper.value = PROFILE.email;
@@ -61,17 +83,42 @@ async function copyEmail() {
         helper.select();
         document.execCommand("copy");
         helper.remove();
-        showToast(`이메일이 복사되었습니다: ${PROFILE.email}`);
+        showToast(message);
+    }
+}
+
+function hydrateStaticIcons() {
+    const portraitSlot = document.getElementById("portrait-slot");
+    if (portraitSlot) {
+        portraitSlot.appendChild(createSvgNode(PORTRAIT_SVG));
+    }
+
+    const saveCrystalSlot = document.getElementById("save-crystal-slot");
+    if (saveCrystalSlot && ICONS.crystal) {
+        saveCrystalSlot.appendChild(createSvgNode(ICONS.crystal));
+    }
+
+    const iconSlots = document.querySelectorAll("[data-icon]");
+    for (const slot of iconSlots) {
+        const key = slot.getAttribute("data-icon");
+        if (key && ICONS[key]) {
+            slot.appendChild(createSvgNode(ICONS[key]));
+        }
     }
 }
 
 function renderProfile() {
-    document.getElementById("hero-experience").textContent = PROFILE.experience;
+    document.getElementById("hud-level").textContent = PROFILE.level;
+    document.getElementById("hero-level").textContent = PROFILE.level;
     document.getElementById("hero-handle").textContent = `${PROFILE.englishName} · ${PROFILE.handle}`;
     document.getElementById("hero-name").textContent = PROFILE.name;
-    document.getElementById("hero-role").textContent = PROFILE.role;
+    document.getElementById("hero-role").textContent = `CLASS: ${PROFILE.classLabel}`;
+    document.getElementById("hero-experience").textContent = PROFILE.experience;
     document.getElementById("hero-headline").textContent = PROFILE.headline;
     document.getElementById("hero-sub").textContent = PROFILE.sub;
+
+    document.getElementById("contact-title").textContent = PROFILE.savePointTitle;
+    document.getElementById("save-desc").textContent = PROFILE.savePointDesc;
 
     document.getElementById("header-notion-link").href = PROFILE.links.notion;
     document.getElementById("cta-notion").href = PROFILE.links.notion;
@@ -87,37 +134,59 @@ function renderProfile() {
     contactCopyBtn.addEventListener("click", copyEmail);
 
     const year = new Date().getFullYear();
-    document.getElementById("footer-copy").textContent = `© ${year} ${PROFILE.name} (${PROFILE.handle}).`;
+    document.getElementById("footer-copy").textContent = `© ${year} ${PROFILE.englishName} (${PROFILE.handle})`;
 }
 
-function renderKpis() {
-    const grid = document.getElementById("kpi-grid");
+function renderStats() {
+    const list = document.getElementById("stat-list");
     const fragment = document.createDocumentFragment();
-    for (const item of KPIS) {
-        const card = createElement("div", "kpi-card");
-        card.appendChild(createElement("span", "kpi-value", item.value));
-        card.appendChild(createElement("span", "kpi-label", item.label));
-        card.appendChild(createElement("span", "kpi-note", item.note));
-        fragment.appendChild(card);
+    for (const stat of STAT_BARS) {
+        const row = createElement("div", "stat-row");
+
+        const top = createElement("div", "stat-top");
+        const left = createElement("div", "stat-left");
+        left.appendChild(createElement("span", `stat-code stat-code-${stat.tone}`, stat.code));
+        left.appendChild(createElement("span", "stat-label", stat.label));
+        top.appendChild(left);
+        top.appendChild(createElement("span", "stat-value", stat.value));
+        row.appendChild(top);
+
+        const track = createElement("div", "stat-track");
+        track.setAttribute("aria-hidden", "true");
+        const fill = createElement("div", `stat-fill stat-fill-${stat.tone}`);
+        fill.style.width = `${stat.fill}%`;
+        track.appendChild(fill);
+        row.appendChild(track);
+
+        row.appendChild(createElement("div", "stat-note", stat.note));
+        fragment.appendChild(row);
     }
-    grid.appendChild(fragment);
+    list.appendChild(fragment);
 }
 
 function renderSkills() {
     const grid = document.getElementById("skills-grid");
     const fragment = document.createDocumentFragment();
     for (const group of TECH_STACK) {
-        const card = createElement("article", "skill-card");
-        const heading = createElement("h3", "", group.title);
-        heading.appendChild(createElement("span", "", group.subtitle));
-        card.appendChild(heading);
+        const panel = createElement("article", "skill-panel");
 
-        const list = createElement("div", "chip-list");
-        for (const tech of group.items) {
-            list.appendChild(createElement("span", group.highlight ? "chip chip-accent" : "chip", tech));
+        const head = createElement("div", "skill-head");
+        const left = createElement("div", "skill-head-left");
+        const iconBox = createIconBox(group.icon);
+        if (iconBox) {
+            left.appendChild(iconBox);
         }
-        card.appendChild(list);
-        fragment.appendChild(card);
+        left.appendChild(createElement("h3", "", group.title));
+        head.appendChild(left);
+        head.appendChild(createElement("span", `skill-code tone-${group.tone}`, group.subtitle));
+        panel.appendChild(head);
+
+        const chips = createElement("div", "chip-list");
+        for (const tech of group.items) {
+            chips.appendChild(createElement("span", `pixel-chip pixel-chip-${group.tone}`, tech));
+        }
+        panel.appendChild(chips);
+        fragment.appendChild(panel);
     }
     grid.appendChild(fragment);
 }
@@ -125,14 +194,14 @@ function renderSkills() {
 function renderCareerAndEducation() {
     const careerList = document.getElementById("career-list");
     for (const item of CAREER) {
-        const card = createElement("article", "timeline-card");
-        const top = createElement("div", "timeline-top");
+        const card = createElement("article", "log-card");
+        const top = createElement("div", "log-top");
         top.appendChild(createElement("h4", "", item.company));
-        top.appendChild(createElement("span", "period", item.period));
+        top.appendChild(createElement("span", "log-period", item.period));
         card.appendChild(top);
-        card.appendChild(createElement("p", "timeline-role", item.role));
+        card.appendChild(createElement("p", "log-role", item.role));
 
-        const ul = createElement("ul", "timeline-highlights");
+        const ul = createElement("ul", "log-list");
         for (const line of item.highlights) {
             const li = createElement("li");
             const splitIndex = line.indexOf(":");
@@ -150,19 +219,25 @@ function renderCareerAndEducation() {
 
     const eduList = document.getElementById("education-list");
     for (const item of EDUCATION) {
-        const card = createElement("article", "timeline-card");
-        const top = createElement("div", "timeline-top");
+        const card = createElement("article", "log-card");
+        const top = createElement("div", "log-top");
         top.appendChild(createElement("h4", "", item.school));
-        top.appendChild(createElement("span", "period", item.period));
+        top.appendChild(createElement("span", "log-period", item.period));
         card.appendChild(top);
-        card.appendChild(createElement("p", "timeline-role", item.major));
+        card.appendChild(createElement("p", "log-role", item.major));
         eduList.appendChild(card);
     }
 
     const certList = document.getElementById("cert-list");
     for (const cert of CERTIFICATES) {
         const card = createElement("div", "cert-card");
-        card.appendChild(createElement("span", "cert-name", cert.name));
+        const left = createElement("div", "cert-left");
+        const iconBox = createIconBox("medal");
+        if (iconBox) {
+            left.appendChild(iconBox);
+        }
+        left.appendChild(createElement("span", "cert-name", cert.name));
+        card.appendChild(left);
         card.appendChild(createElement("span", "cert-meta", `${cert.issuer} · ${cert.date}`));
         certList.appendChild(card);
     }
@@ -172,19 +247,35 @@ let activeCategory = "all";
 
 function renderFilters() {
     const bar = document.getElementById("project-filters");
-    bar.innerHTML = "";
+    bar.replaceChildren();
+
     for (const cat of CATEGORIES) {
         const count = cat.id === "all"
             ? PROJECTS.length
             : PROJECTS.filter((p) => p.category === cat.id).length;
 
-        const btn = createElement("button", cat.id === activeCategory ? "filter-btn is-active" : "filter-btn");
+        const btn = createElement("button", cat.id === activeCategory ? "filter-tab is-active" : "filter-tab");
         btn.type = "button";
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", String(cat.id === activeCategory));
         btn.dataset.category = cat.id;
+
+        if (cat.id === activeCategory) {
+            const cursorBox = createIconBox("cursor");
+            if (cursorBox) {
+                cursorBox.style.width = "8px";
+                cursorBox.style.height = "9px";
+                btn.appendChild(cursorBox);
+            }
+        } else if (cat.icon) {
+            const iconBox = createIconBox(cat.icon);
+            if (iconBox) {
+                btn.appendChild(iconBox);
+            }
+        }
+
         btn.appendChild(document.createTextNode(cat.label));
-        btn.appendChild(createElement("span", "filter-count", String(count)));
+        btn.appendChild(createElement("span", "filter-count", `[${count}]`));
 
         btn.addEventListener("click", () => {
             if (activeCategory === cat.id) {
@@ -200,7 +291,7 @@ function renderFilters() {
 
 function renderProjects() {
     const grid = document.getElementById("project-grid");
-    grid.innerHTML = "";
+    grid.replaceChildren();
 
     const filtered = activeCategory === "all"
         ? PROJECTS
@@ -208,29 +299,37 @@ function renderProjects() {
 
     const fragment = document.createDocumentFragment();
     for (const project of filtered) {
-        const card = createElement("article", "project-card");
+        const card = createElement("article", "quest-card");
 
-        const top = createElement("div", "project-top");
-        top.appendChild(createElement("span", "cat-badge", project.categoryLabel));
-        top.appendChild(createElement("span", "project-period", project.period));
+        const top = createElement("div", "quest-top");
+        const catSpan = createElement("span", `quest-cat tone-${project.tone}`);
+        const iconBox = createIconBox(project.icon);
+        if (iconBox) {
+            catSpan.appendChild(iconBox);
+        }
+        catSpan.appendChild(document.createTextNode(project.categoryLabel));
+        top.appendChild(catSpan);
+        top.appendChild(createElement("span", "quest-period", project.period));
         card.appendChild(top);
 
-        card.appendChild(createElement("h3", "", project.title));
-        card.appendChild(createElement("p", "project-role", project.role));
-        card.appendChild(createElement("p", "project-summary", project.summary));
+        const body = createElement("div", "quest-body");
+        body.appendChild(createElement("h3", "", project.title));
+        body.appendChild(createElement("p", "quest-role", project.role));
+        body.appendChild(createElement("p", "quest-summary", project.summary));
 
-        const tags = createElement("div", "project-tags");
+        const tags = createElement("div", "tag-row");
         for (const tag of project.tags) {
             tags.appendChild(createElement("span", "tag", tag));
         }
-        card.appendChild(tags);
+        body.appendChild(tags);
 
-        const links = createElement("div", "project-links");
+        const links = createElement("div", "link-row");
         for (const link of project.links) {
             links.appendChild(createExternalLink(link.label, link.url));
         }
-        card.appendChild(links);
+        body.appendChild(links);
 
+        card.appendChild(body);
         fragment.appendChild(card);
     }
     grid.appendChild(fragment);
@@ -240,17 +339,25 @@ function renderExperiments() {
     const grid = document.getElementById("experiment-grid");
     const fragment = document.createDocumentFragment();
     for (const exp of EXPERIMENTS) {
-        const card = createElement("article", "experiment-card");
-        card.appendChild(createElement("h3", "", exp.title));
+        const card = createElement("article", "exp-card");
+
+        const head = createElement("div", "exp-head");
+        const iconBox = createIconBox(exp.icon);
+        if (iconBox) {
+            head.appendChild(iconBox);
+        }
+        head.appendChild(createElement("h3", "", exp.title));
+        card.appendChild(head);
+
         card.appendChild(createElement("p", "", exp.summary));
 
-        const tags = createElement("div", "project-tags");
+        const tags = createElement("div", "tag-row");
         for (const tag of exp.tags) {
             tags.appendChild(createElement("span", "tag", tag));
         }
         card.appendChild(tags);
 
-        const links = createElement("div", "project-links");
+        const links = createElement("div", "link-row");
         for (const link of exp.links) {
             links.appendChild(createExternalLink(link.label, link.url));
         }
@@ -263,7 +370,7 @@ function renderExperiments() {
 
 function setupScrollSpy() {
     const sections = document.querySelectorAll("main section[id]");
-    const navLinks = document.querySelectorAll(".site-nav a[data-nav]");
+    const navLinks = document.querySelectorAll(".hud-nav a[data-nav]");
     if (!("IntersectionObserver" in window) || sections.length === 0) {
         return;
     }
@@ -280,7 +387,7 @@ function setupScrollSpy() {
                 }
             }
         },
-        { rootMargin: "-35% 0px -55% 0px" }
+        { rootMargin: "-30% 0px -60% 0px" }
     );
 
     for (const section of sections) {
@@ -288,8 +395,9 @@ function setupScrollSpy() {
     }
 }
 
+hydrateStaticIcons();
 renderProfile();
-renderKpis();
+renderStats();
 renderSkills();
 renderCareerAndEducation();
 renderFilters();
