@@ -312,6 +312,38 @@ function renderProjects() {
         top.appendChild(createElement("span", "quest-period", project.period));
         card.appendChild(top);
 
+        if (project.thumb) {
+            const hasPlay = project.links.some((link) => link.label === "플레이");
+            const thumbWrap = createElement("div", "quest-thumb");
+            const primaryUrl = project.links[0]?.url;
+            const screen = createElement("div", "quest-thumb-screen");
+
+            const img = document.createElement("img");
+            img.src = project.thumb;
+            img.alt = project.thumbAlt || `${project.title} 미리보기`;
+            img.width = 640;
+            img.height = 360;
+            img.loading = "lazy";
+            img.decoding = "async";
+            screen.appendChild(img);
+
+            const badgeText = hasPlay ? "WEBGL PLAY" : "PREVIEW";
+            screen.appendChild(createElement("span", hasPlay ? "thumb-badge thumb-badge-play" : "thumb-badge", badgeText));
+
+            if (primaryUrl) {
+                const thumbLink = createElement("a", "quest-thumb-link");
+                thumbLink.href = primaryUrl;
+                thumbLink.target = "_blank";
+                thumbLink.rel = "noopener noreferrer";
+                thumbLink.setAttribute("aria-label", `${project.title} 열기`);
+                thumbLink.appendChild(screen);
+                thumbWrap.appendChild(thumbLink);
+            } else {
+                thumbWrap.appendChild(screen);
+            }
+            card.appendChild(thumbWrap);
+        }
+
         const body = createElement("div", "quest-body");
         body.appendChild(createElement("h3", "", project.title));
         body.appendChild(createElement("p", "quest-role", project.role));
@@ -348,6 +380,30 @@ function renderExperiments() {
         }
         head.appendChild(createElement("h3", "", exp.title));
         card.appendChild(head);
+
+        if (exp.thumb) {
+            const thumbBox = createElement("div", "exp-thumb");
+            const img = document.createElement("img");
+            img.src = exp.thumb;
+            img.alt = exp.thumbAlt || `${exp.title} 미리보기`;
+            img.width = 640;
+            img.height = 360;
+            img.loading = "lazy";
+            img.decoding = "async";
+            const primaryUrl = exp.links[0]?.url;
+            if (primaryUrl) {
+                const thumbLink = createElement("a", "quest-thumb-link");
+                thumbLink.href = primaryUrl;
+                thumbLink.target = "_blank";
+                thumbLink.rel = "noopener noreferrer";
+                thumbLink.setAttribute("aria-label", `${exp.title} 열기`);
+                thumbLink.appendChild(img);
+                thumbBox.appendChild(thumbLink);
+            } else {
+                thumbBox.appendChild(img);
+            }
+            card.appendChild(thumbBox);
+        }
 
         card.appendChild(createElement("p", "", exp.summary));
 

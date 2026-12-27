@@ -873,6 +873,68 @@ button:focus-visible {
     border-bottom: 2px solid var(--line);
 }
 
+.quest-thumb {
+    padding: 6px;
+    background: #0b0814;
+    border-bottom: 2px solid var(--outline);
+}
+
+.quest-thumb-link {
+    display: block;
+    text-decoration: none;
+}
+
+.quest-thumb-screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--slot);
+    border: 2px solid #090710;
+    box-shadow: inset 0 0 0 1px #342c52;
+}
+
+.quest-thumb-screen img,
+.exp-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: auto;
+}
+
+.quest-card:hover .quest-thumb-screen,
+.quest-thumb-link:focus-visible .quest-thumb-screen,
+.exp-thumb:hover {
+    border-color: var(--gold);
+}
+
+.thumb-badge {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 6px;
+    background: #090710;
+    border: 1px solid var(--bevel-hi);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+}
+
+.thumb-badge-play {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.exp-thumb {
+    margin-bottom: 12px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0b0814;
+    border: 2px solid var(--outline);
+    box-shadow: inset 0 0 0 1px #342c52;
+}
+
 .quest-cat {
     display: inline-flex;
     align-items: center;
