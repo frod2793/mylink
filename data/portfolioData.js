@@ -14,10 +14,11 @@ export const PROFILE = {
     headline: "유지보수 가능한 아키텍처와 수치로 증명하는 멀티플랫폼 최적화를 지향합니다.",
     sub: "Android 상용 출시작부터 PC·VR·WebGL 멀티플랫폼까지 경험했으며, Unity 6 기반 Layered/MVVM·VContainer DI 아키텍처, 실기기 계측 최적화, 자동 검증 하네스 설계에 집중합니다.",
     savePointTitle: "SAVE POINT · CONTACT",
-    savePointDesc: "이메일, GitHub, Notion으로 편하게 연락 주세요. 이력서와 경력기술서 PDF는 Notion 페이지에 첨부되어 있습니다.",
+    savePointDesc: "이메일, GitHub, LinkedIn, Notion으로 편하게 연락 주세요. 이력서와 경력기술서 PDF는 Notion 페이지에 첨부되어 있습니다.",
     email: "tmdwhd0344@naver.com",
     links: {
         github: "https://github.com/frod2793",
+        linkedin: "https://www.linkedin.com/in/seungjong-yoon/",
         notion: "https://app.notion.com/p/Unity-96c629b6681044f6b281bf0ccdc8f86f"
     }
 };

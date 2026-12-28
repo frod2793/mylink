@@ -251,5 +251,19 @@ export const ICONS = {
       <rect x="2" y="2" width="2" height="5" fill="#f5cc63"/>
       <rect x="4" y="3" width="2" height="3" fill="#fff0b8"/>
       <rect x="6" y="4" width="1" height="1" fill="#f5cc63"/>
+    </svg>`,
+
+    linkedin: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="1" width="12" height="14" fill="#090710"/>
+      <rect x="1" y="2" width="14" height="12" fill="#090710"/>
+      <rect x="2" y="2" width="12" height="12" fill="#2f8cb0"/>
+      <rect x="2" y="2" width="12" height="2" fill="#5ec4e8"/>
+      <rect x="2" y="2" width="2" height="11" fill="#5ec4e8"/>
+      <rect x="12" y="12" width="2" height="2" fill="#1e5e7a"/>
+      <rect x="4" y="4" width="2" height="2" fill="#f3edd8"/>
+      <rect x="4" y="7" width="2" height="5" fill="#f3edd8"/>
+      <rect x="7" y="7" width="2" height="5" fill="#f3edd8"/>
+      <rect x="9" y="7" width="2" height="2" fill="#f3edd8"/>
+      <rect x="10" y="8" width="2" height="4" fill="#f3edd8"/>
     </svg>`
 };

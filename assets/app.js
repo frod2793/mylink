@@ -123,8 +123,10 @@ function renderProfile() {
     document.getElementById("header-notion-link").href = PROFILE.links.notion;
     document.getElementById("cta-notion").href = PROFILE.links.notion;
     document.getElementById("cta-github").href = PROFILE.links.github;
+    document.getElementById("cta-linkedin").href = PROFILE.links.linkedin;
     document.getElementById("contact-notion").href = PROFILE.links.notion;
     document.getElementById("contact-github").href = PROFILE.links.github;
+    document.getElementById("contact-linkedin").href = PROFILE.links.linkedin;
     document.getElementById("contact-mailto").href = `mailto:${PROFILE.email}`;
 
     const contactCopyBtn = document.getElementById("contact-copy-email");
