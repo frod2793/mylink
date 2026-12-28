@@ -84,7 +84,7 @@ export const TECH_STACK = [
 export const CAREER = [
     {
         company: "BePex",
-        period: "2026.07 ~ 2026.12",
+        period: "2026.07 ~ 현재",
         role: "Unity Client Programmer · Android 2026-12-02 출시",
         highlights: [
             "돌격! 토끼단 전투 최적화: 균일 격자 인덱스 도입으로 Galaxy A54 전투 1틱 계산 65~76% 단축(일반 29.50→10.24ms, 공성전 74.45→17.87ms), 체크섬 비트 동일성 확인.",
@@ -142,7 +142,7 @@ export const PROJECTS = [
         title: "돌격! 토끼단 (Rabbit Rush)",
         thumb: "./assets/thumbs/rabbit-rush.jpg",
         thumbAlt: "돌격! 토끼단 (Rabbit Rush) 키아트 및 인게임 미리보기",
-        period: "2026.07 ~ 2026.12 · 출시",
+        period: "2026.07 ~ 현재 · 출시",
         role: "BePex · Unity 클라이언트 (Android)",
         summary: "균일 격자 인덱스로 Galaxy A54 전투 1틱 65~76% 단축(29.50→10.24ms), 저장 순서 개선으로 강제 종료 보상 유실 차단(EditMode 16,723건), .NET 로컬 모의 백엔드와 멀티 AI 에이전트 검증 하네스를 구축했습니다.",
         tags: ["Unity 6", "URP", "VContainer", "UniTask", "BACKND", "EditMode 16,723"],
